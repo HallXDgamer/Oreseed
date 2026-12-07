@@ -1,6 +1,6 @@
-package com.hall.oreseed.mixin.client;
+package com.hall.oreseed.client.mixin;
 
-import com.hall.oreseed.OreSeedClient;
+import com.hall.oreseed.client.OreSeedClient;
 import net.minecraft.client.renderer.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
