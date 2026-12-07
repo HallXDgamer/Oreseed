@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "com.hall.oreseed.mixin.client",
+  "package": "com.hall.oreseed.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
     "GameRendererMixin",
