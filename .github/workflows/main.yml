@@ -14,31 +14,33 @@ jobs:
           java-version: 25
           distribution: microsoft
 
-      - name: Find project folder
-        id: find
-        run: |
-          GRADLEW=$(find . -name gradlew | head -n 1)
-          if [ -z "$GRADLEW" ]; then
-            echo "gradlew nahi mila, repo ki files:"
-            ls -R | head -n 100
-            exit 1
-          fi
-          DIR=$(dirname "$GRADLEW")
-          echo "Project folder: $DIR"
-          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
-
       - name: Build
-        working-directory: ${{ steps.find.outputs.dir }}
         run: |
+          set -o pipefail
           chmod +x ./gradlew
-          ./gradlew build --stacktrace
+          ./gradlew build --console=plain 2>&1 | tee build.log
 
-      - name: Show built files
-        run: find . -path "*build/libs*" -name "*.jar"
+      - name: Show compile errors
+        if: failure()
+        run: |
+          {
+            echo '## Compile errors'
+            echo '```'
+            grep -A3 -E "error:|warning: \[" build.log | head -n 120
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          grep -A3 "error:" build.log | head -n 120
+
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
 
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
           name: oreseed-jar
-          path: "**/build/libs/*.jar"
+          path: build/libs/*.jar
           if-no-files-found: error
