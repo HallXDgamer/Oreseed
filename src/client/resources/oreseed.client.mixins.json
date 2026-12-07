@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.hall.oreseed.mixin.client",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "GameRendererMixin",
+    "LevelRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
