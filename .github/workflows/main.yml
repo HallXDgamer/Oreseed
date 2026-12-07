@@ -9,19 +9,36 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: 25
           distribution: microsoft
 
-      - name: Make gradlew executable
-        run: chmod +x ./gradlew
+      - name: Find project folder
+        id: find
+        run: |
+          GRADLEW=$(find . -name gradlew | head -n 1)
+          if [ -z "$GRADLEW" ]; then
+            echo "gradlew nahi mila, repo ki files:"
+            ls -R | head -n 100
+            exit 1
+          fi
+          DIR=$(dirname "$GRADLEW")
+          echo "Project folder: $DIR"
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
 
       - name: Build
-        run: ./gradlew build
+        working-directory: ${{ steps.find.outputs.dir }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew build --stacktrace
+
+      - name: Show built files
+        run: find . -path "*build/libs*" -name "*.jar"
 
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
           name: oreseed-jar
-          path: build/libs/*.jar
+          path: "**/build/libs/*.jar"
+          if-no-files-found: error
