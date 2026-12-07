@@ -1,6 +1,6 @@
-package com.hall.oreseed.mixin.client;
+package com.hall.oreseed.client.mixin;
 
-import com.hall.oreseed.OreSeedClient;
+import com.hall.oreseed.client.OreSeedClient;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.renderpearl.api.commands.RenderPass;
