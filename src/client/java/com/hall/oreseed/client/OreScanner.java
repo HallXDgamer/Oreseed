@@ -1,4 +1,4 @@
-package com.hall.oreseed;
+package com.hall.oreseed.client;
 
 import com.google.gson.Gson;
 import net.fabricmc.loader.api.FabricLoader;
@@ -42,8 +42,8 @@ public final class OreScanner {
 
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
-                int cx = center.x + dx;
-                int cz = center.z + dz;
+                int cx = center.x() + dx;
+                int cz = center.z() + dz;
                 ChunkAccess chunk = level.getChunk(cx, cz, ChunkStatus.FULL, true); // force generate
                 for (int x = 0; x < 16; x++) {
                     for (int z = 0; z < 16; z++) {
